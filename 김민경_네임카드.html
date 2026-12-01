@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김민경 | 네임카드</title>
+    <!-- 외부 스타일시트 연결 (css 폴더 안에 저장) -->
+    <link rel="stylesheet" href="css/namecard.css" />
+  </head>
+  <body>
+    <div class="card">
+      <header>
+        <h1>김민경 <small>(Minkyoung Kim)</small></h1>
+        <p>백엔드 개발자 지망</p>
+        <nav>
+          <ul class="menu">
+            <li><a href="#basic">기본 정보</a></li>
+            <li><a href="#intro">소개</a></li>
+            <li><a href="#interest">관심사</a></li>
+            <li><a href="#hobby">취미</a></li>
+            <li><a href="#contact">연락처</a></li>
+            <li><a href="#guestbook">한마디</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="card-main">
+        <section id="basic">
+          <h2>기본 정보</h2>
+          <div class="profile">
+            <figure>
+              <img
+                src="./images/내사진.png"
+                alt="김민경의 프로필 사진"
+                width="100"
+              />
+              <figcaption>김민경 프로필 사진</figcaption>
+            </figure>
+            <table>
+              <caption>
+                김민경의 기본 정보
+              </caption>
+              <tbody>
+                <tr>
+                  <th>이름</th>
+                  <td>김민경</td>
+                </tr>
+                <tr>
+                  <th>생일</th>
+                  <td>2001년 6월 14일</td>
+                </tr>
+                <tr>
+                  <th>MBTI</th>
+                  <td>
+                    <abbr title="Mind, Energy, Nature, Tactics, Identity"
+                      >ISTJ</abbr
+                    >
+                  </td>
+                </tr>
+                <tr>
+                  <th>지역</th>
+                  <td>서울특별시 금천구</td>
+                </tr>
+                <tr>
+                  <th>목표</th>
+                  <td>백엔드 AX 개발자로 취업하기</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="intro">
+          <h2>자기소개</h2>
+          <p>
+            안녕하세요. AX 3기 <strong>김민경</strong>입니다. 지금은
+            <em>AI 백엔드 개발자</em>를 희망합니다. LLM API를 호출하는 서버를
+            설계하고, 문서 검색(RAG)과 응답 처리를 안정적으로 운영하는 개발자가
+            되는 것이 목표입니다. 사용자가 실제로 쓰기 편한 AI 서비스를 만드는
+            백엔드 개발자가 되겠습니다.
+          </p>
+          <p>잘 부탁드립니다!</p>
+          <blockquote>
+            <p>"AI는 답을 만들고, 백엔드는 그 답을 믿을 수 있게 만든다."</p>
+            <cite>- 내 개발 좌우명</cite>
+          </blockquote>
+        </section>
+
+        <section id="interest">
+          <h2>관심사</h2>
+          <ul>
+            <li>AI 커리어</li>
+            <li>건강</li>
+            <li>살림</li>
+            <li>패션</li>
+          </ul>
+        </section>
+
+        <section id="hobby">
+          <h2>취미</h2>
+          <h3>요가</h3>
+          <p>요가와 아로마명상을 좋아합니다.</p>
+
+          <h3>해외여행</h3>
+          <p>친구나 가족과 여행을 자주 다닙니다.</p>
+          <p><strong>TMI:</strong> 커피보다 차를 더 좋아합니다.</p>
+        </section>
+
+        <section id="contact">
+          <h2>연락처</h2>
+          <address>
+            <em>이메일:</em>
+            <a href="mailto:9837neis@gmail.com">9837neis@gmail.com</a><br />
+            <em>GitHub:</em>
+            <a
+              href="https://github.com/9837neis-pixel"
+              target="_blank"
+              rel="noopener"
+              >github.com/9837neis-pixel</a
+            >
+          </address>
+        </section>
+
+        <section id="guestbook">
+          <h2>동기에게 한마디</h2>
+          <form action="#" method="post">
+            <fieldset>
+              <legend>방명록 남기기</legend>
+              <p>
+                <label for="nickname">닉네임</label>
+                <input
+                  type="text"
+                  id="nickname"
+                  name="nickname"
+                  placeholder="예: 코딩새싹"
+                  required
+                />
+              </p>
+              <p>
+                <label for="firstImpression">내 첫인상은?</label>
+                <select id="firstImpression" name="firstImpression">
+                  <option value="">선택하세요</option>
+                  <option value="friendly">친근해요</option>
+                  <option value="calm">차분해요</option>
+                  <option value="energetic">활기차요</option>
+                </select>
+              </p>
+              <p>
+                <label for="cheer">응원 메시지</label>
+                <textarea
+                  id="cheer"
+                  name="cheer"
+                  rows="4"
+                  placeholder="함께 열심히 해봐요!"
+                ></textarea>
+              </p>
+              <p>
+                <input type="checkbox" id="study" name="study" value="yes" />
+                <label for="study">같이 스터디 하고 싶어요</label>
+              </p>
+              <p>
+                <button type="submit" class="btn">남기기</button>
+                <button type="reset" class="btn btn-sub">지우기</button>
+              </p>
+            </fieldset>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <p><small>&copy; 2026 김민경. 작성일: 2026-12-01</small></p>
+      </footer>
+    </div>
+  </body>
+</html>

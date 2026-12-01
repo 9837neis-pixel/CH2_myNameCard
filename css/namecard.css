@@ -1,0 +1,254 @@
+/* ===== 1. 전체 박스 기준: width에 padding, border 포함 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ===== 2. 태그 선택자 ===== */
+body {
+  margin: 0;
+  padding: 24px;
+  min-height: 100dvh;
+  background-color: bisque;
+  font-family: "Malgun Gothic", "Apple Gothic", sans-serif;
+  color: #222;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  color: #1d64b0;
+}
+
+h3 {
+  margin: 12px 0 4px;
+  font-size: 1rem;
+}
+
+/* ===== 3. 클래스 선택자: 카드 전체 (grid) ===== */
+.card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  background-color: #fff;
+  border: 1px solid #1d64b0;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #1d64b0;
+}
+
+/* 자식 선택자: 카드 바로 아래 header, footer */
+.card > header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #bfdbfe;
+}
+
+.card > footer {
+  padding-top: 12px;
+  border-top: 1px solid #bfdbfe;
+  text-align: center;
+  color: #555;
+}
+
+/* ===== 4. 메뉴: flex로 한 줄 배치 ===== */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+/* 자손 선택자 + 가상 클래스 */
+nav a {
+  color: #1d64b0;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 5. 본문: grid 2열, 영역 이름으로 배치 ===== */
+.card-main {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    "basic intro"
+    "interest hobby"
+    "contact guestbook";
+  gap: 20px;
+  align-items: start;
+}
+
+.card-main > section {
+  padding: 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+}
+
+#basic {
+  grid-area: basic;
+}
+#intro {
+  grid-area: intro;
+}
+#interest {
+  grid-area: interest;
+}
+#hobby {
+  grid-area: hobby;
+}
+#contact {
+  grid-area: contact;
+}
+#guestbook {
+  grid-area: guestbook;
+}
+
+/* ===== 6. 기본 정보: 사진 + 표를 flex로 배치 ===== */
+.profile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.profile figure {
+  margin: 0;
+  text-align: center;
+}
+
+.profile table {
+  flex: 1 1 240px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  margin-bottom: 8px;
+  text-align: left;
+  font-weight: bold;
+}
+
+th,
+td {
+  padding: 8px;
+  border: 1px solid #1d64b0;
+  text-align: left;
+}
+
+th {
+  width: 30%;
+  background-color: #bfdbfe;
+}
+
+/* ===== 7. 소개 인용문 ===== */
+blockquote {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-left: 4px solid #1d64b0;
+  background-color: #f0f7ff;
+  border-radius: 0 8px 8px 0;
+}
+
+cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  color: #555;
+}
+
+/* ===== 8. 연락처 ===== */
+address {
+  font-style: normal;
+  line-height: 2;
+  word-break: break-all;
+}
+
+/* ===== 9. 방명록 폼 ===== */
+fieldset {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #1d64b0;
+  border-radius: 10px;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+/* 속성 선택자: 텍스트 입력만 가로 100% */
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #1d64b0;
+  border-radius: 6px;
+}
+
+input[type="checkbox"] {
+  margin-right: 4px;
+}
+
+/* ===== 10. 버튼 클래스 ===== */
+.btn {
+  border: none;
+  border-radius: 10px;
+  background-color: cadetblue;
+  color: #fff;
+  padding: 9px 20px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-sub {
+  background-color: #bfdbfe;
+  color: #1d64b0;
+}
+
+/* ===== 11. 작은 화면: 한 열로 변경 ===== */
+@media (max-width: 720px) {
+  .card-main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "basic"
+      "intro"
+      "interest"
+      "hobby"
+      "contact"
+      "guestbook";
+  }
+}
